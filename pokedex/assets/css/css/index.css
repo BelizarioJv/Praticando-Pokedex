@@ -1,0 +1,84 @@
+*{
+    font-family:"Roboto",sans-serif;
+}
+body{
+    background-color:#f6f8fc ;
+}
+
+.content{
+    margin:50px 10px 0 50px;
+    padding: 1rem;
+    background-color: #fff;
+    width:80%;
+    border-radius: 10px;
+}
+.content h1 {
+        display: flex;
+        justify-content: center;
+        margin: 20px 0;
+    }
+
+#listPokemons{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    list-style: none;
+}
+
+.pokemon{
+    margin: 0.5rem;
+    padding: 1rem;
+    width: 10rem;
+    border-radius: 1rem;
+    background-color: #49D0B0;
+    color: #ffff;
+    display: flex;
+    flex-direction: column;
+}
+.pokemon .numberPokemon{
+    color: #000;
+    font-size: 0.8rem;
+    opacity: .3;
+    text-align: right;
+}
+
+.pokemon .namePokemon{
+    font-weight: 900;
+}
+
+.pokemon .detailPokemon{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    
+}
+.pokemon .typePokemon{
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.type{
+    border-radius: 1rem;
+    font-size: 1rem;
+    background-color:#61e1ca;
+    color: #ffff;
+    padding: 0.25rem 0.5rem;
+    margin: 0.5rem 0;
+}
+
+.pokemon .detailPokemon img{
+    width: 50px;
+    height: 50px;
+ 
+}
+
+@media screen and (max-width:320px){
+    .content{
+        margin: 20px 50px;
+    }
+   .pokemon{
+        width: 7rem;
+   }
+}
