@@ -1,37 +1,43 @@
-const offset = 0;
-const limit = 14;
-const apiUrl = `https://pokeapi.co/api/v2/pokemon?offset=${offset}&limit=${limit}`;
+const pokemonList = document.getElementById("listPokemons");
+const loadMoreBtn = document.getElementById("paginationBtn");
 
-function convertPokemonToHtml(pokemon) {
-    return `
-      <li class="pokemon">
+const maxRecords = 151;
+const limit = 7;
+let offset = 0;
+
+function loadPokemonItens(offset, limit) {
+  pokeApi.getPokemons(offset, limit).then((pokemons) => {
+    const newHtml = pokemons
+      .map(
+        (pokemon) => `
+      <li class="pokemon ${pokemon.type}">
         <span class="numberPokemon">#${pokemon.number}</span>
         <span class="namePokemon">${pokemon.name}</span>
         <div class="detailPokemon">
             <ol class="typePokemon">
-               ${pokemon.types.map((type)=> `<li class="type">${type}</li>`).join(" ")}
+               ${pokemon.types
+                 .map((type) => `<li class="type ${type}">${type}</li>`)
+                 .join(" ")}
             </ol>
             <img src="${pokemon.photo}" alt="${pokemon.name}">
         </div>
       </li>
-    `;
-}
-
-const pokemonList = document.getElementById("listPokemons");
-
-function getPokemons() {
-    return fetch(apiUrl)
-        .then(response => response.json())
-        .then(data => {
-            const detailPromises = data.results.map(pokemon =>
-                fetch(pokemon.url).then(res => res.json())
-            );
-            return Promise.all(detailPromises);
-        });
-}
-
-getPokemons().then((pokemons) => {
-    const newList = pokemons.map(convertPokemonToHtml);
-    const newHtml = newList.join('');
+    `
+      )
+      .join("");
     pokemonList.innerHTML += newHtml;
+  });
+}
+
+loadPokemonItens(offset, limit);
+loadMoreBtn.addEventListener("click", () => {
+  offset += limit;
+  const qtdRecordsWithNextPage = offset + limit;
+
+  if (qtdRecordsWithNextPage >= maxRecords) {
+    const newLimit = maxRecords - offset;
+    loadPokemonItens(offset, newLimit);
+  } else {
+    loadPokemonItens(offset, limit);
+  }
 });
